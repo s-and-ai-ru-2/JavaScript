@@ -14,8 +14,8 @@ const modularBinaryExponentiation = (a, n, m) => {
   } else if (n % 2 === 1) {
     return (modularBinaryExponentiation(a, n - 1, m) * a) % m
   } else {
-    const b = modularBinaryExponentiation(a, n / 2, m)
-    return (b * b) % m
+    const halfPower = modularBinaryExponentiation(a, n / 2, m)
+    return (halfPower * halfPower) % m
   }
 }
 
