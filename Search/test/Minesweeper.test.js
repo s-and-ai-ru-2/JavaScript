@@ -1,6 +1,23 @@
 import { minesweeper } from '../Minesweeper'
 
 describe('Testing minesweeper function', () => {
+  it('counts only neighbors for the smallest and an ordinary board', () => {
+    // Source precondition: lines 20-22 visit every cell in the supplied rectangular matrix.
+    expect(minesweeper([[true]])).toStrictEqual([[0]])
+
+    const input = [
+      [true, false, false],
+      [false, true, false],
+      [false, false, false]
+    ]
+    const expectedOutput = [
+      [1, 2, 1],
+      [2, 1, 1],
+      [1, 1, 1]
+    ]
+    expect(minesweeper(input)).toStrictEqual(expectedOutput)
+  })
+
   it('should return the expected 3x3 array', () => {
     const input = [
       [true, false, false],

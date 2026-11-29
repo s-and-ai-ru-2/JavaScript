@@ -13,6 +13,8 @@
  * @description It counts the amount of mines surrounding every cell and returns a formatted matrix
  * @param {boolean[][]} matrix
  * @returns {number[][]} Matrix of numbers with the amount of mines surrounding each cell
+ * @complexity For an R-by-C rectangular matrix, time is O(R*C) and output space is O(R*C):
+ * each cell examines at most its eight neighbors.
  */
 
 export const minesweeper = (matrix) => {
