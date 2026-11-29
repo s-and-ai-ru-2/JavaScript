@@ -4,6 +4,16 @@
  * Binary heaps are binary trees that are filled level by level and from left to right inside each level.
  * They have the property that any parent node has a smaller (for Min Heap) or greater (for Max Heap) priority
  * than its children, ensuring that the root of the tree always holds the extremal value.
+ *
+ * @example
+ * const minHeap = new BinaryHeap(minHeapComparator)
+ * ;[4, 3, 6, 1].forEach((value) => minHeap.insert(value))
+ * minHeap.heap // [1, 3, 6, 4] — inserting 1 bubbles it above 4 and 3.
+ * minHeap.insert(8)
+ * minHeap.insert(2)
+ * minHeap.heap // [1, 3, 2, 4, 8, 6]
+ * minHeap.extractTop() // 1
+ * minHeap.heap // [2, 3, 6, 4, 8]
  */
 class BinaryHeap {
   /**

@@ -1,6 +1,24 @@
 import { BinaryHeap, minHeapComparator } from '../BinaryHeap'
 
 describe('BinaryHeap', () => {
+  it('executes the documented min-heap walkthrough', () => {
+    // Smallest valid fixture: one inserted item remains the root and is extracted unchanged.
+    const singleValueHeap = new BinaryHeap(minHeapComparator)
+    singleValueHeap.insert(1)
+    expect(singleValueHeap.heap).toEqual([1])
+    expect(singleValueHeap.extractTop()).toBe(1)
+
+    // Ordinary fixture, documented above: inserting 1 causes the decisive bubble-up transition.
+    const minHeap = new BinaryHeap(minHeapComparator)
+    ;[4, 3, 6, 1].forEach((value) => minHeap.insert(value))
+    expect(minHeap.heap).toEqual([1, 3, 6, 4])
+    minHeap.insert(8)
+    minHeap.insert(2)
+    expect(minHeap.heap).toEqual([1, 3, 2, 4, 8, 6])
+    expect(minHeap.extractTop()).toBe(1)
+    expect(minHeap.heap).toEqual([2, 3, 6, 4, 8])
+  })
+
   describe('MinHeap', () => {
     let minHeap
 
