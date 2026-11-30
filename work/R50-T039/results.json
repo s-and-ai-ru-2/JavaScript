@@ -1,0 +1,127 @@
+{
+  "task": "R50-T039",
+  "target_file": "Maths/LiouvilleFunction.js",
+  "symbol": "liouvilleFunction",
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "preconditions": {
+    "prime_factors_import": {
+      "file": "Maths/LiouvilleFunction.js",
+      "line": 26,
+      "source": "import { PrimeFactors } from './PrimeFactors.js'",
+      "precondition": "Delegates prime factorization to PrimeFactors(n) in Maths/PrimeFactors.js (trial division up to sqrt(n))."
+    },
+    "function_signature": {
+      "file": "Maths/LiouvilleFunction.js",
+      "line": 27,
+      "source": "export const liouvilleFunction = (number) => {",
+      "precondition": "Accepts a positive integer argument `number`."
+    },
+    "positive_integer_guard": {
+      "file": "Maths/LiouvilleFunction.js",
+      "line": 28,
+      "source": "if (number <= 0) {",
+      "precondition": "Rejects non-positive inputs (number <= 0) by throwing an Error."
+    },
+    "parity_return": {
+      "file": "Maths/LiouvilleFunction.js",
+      "line": 31,
+      "source": "return PrimeFactors(number).length % 2 === 0 ? 1 : -1",
+      "precondition": "Returns 1 if the number of prime factors (with multiplicity) is even, else -1."
+    }
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_input",
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "positive_integer_guard",
+        "parity_return"
+      ]
+    },
+    {
+      "name": "ordinary_composite_input",
+      "input": 12,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "prime_factors_import",
+        "parity_return"
+      ]
+    },
+    {
+      "name": "ordinary_prime_input",
+      "input": 7,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "prime_factors_import",
+        "parity_return"
+      ]
+    },
+    {
+      "name": "zero_rejected_by_guard",
+      "input": 0,
+      "expected": "Error: Number must be greater than zero.",
+      "actual": "Error: Number must be greater than zero.",
+      "passed": true,
+      "preconditionLines": ["positive_integer_guard"]
+    }
+  ],
+  "experiment": {
+    "input_size_variable": "n (integer argument `number`)",
+    "worst_case_claim": "O(sqrt(n)) time via PrimeFactors(n) trial division (i * i <= n), O(log n) space",
+    "distinction": "Measurements exclude Node startup, module loading, and JIT warmup; correctness is checked outside the timed interval.",
+    "sizes": [
+      {
+        "label": "n_1e6",
+        "input_n": 1000003,
+        "expected": -1,
+        "all_correct": true,
+        "repetitions": 5,
+        "trial_division_iterations": 999,
+        "timings_ns": [11500, 9666, 8708, 8583, 9083],
+        "median_ns": 9083,
+        "range_ns": [8583, 11500]
+      },
+      {
+        "label": "n_1e8",
+        "input_n": 100000007,
+        "expected": -1,
+        "all_correct": true,
+        "repetitions": 5,
+        "trial_division_iterations": 9999,
+        "timings_ns": [87875, 13750, 8833, 9125, 62791],
+        "median_ns": 13750,
+        "range_ns": [8833, 87875]
+      },
+      {
+        "label": "n_1e9",
+        "input_n": 1000000007,
+        "expected": -1,
+        "all_correct": true,
+        "repetitions": 5,
+        "trial_division_iterations": 31621,
+        "timings_ns": [27459, 27334, 27291, 27250, 27333],
+        "median_ns": 27333,
+        "range_ns": [27250, 27459]
+      }
+    ]
+  },
+  "native_tests": {
+    "command": "npm test -- Maths/test/LiouvilleFunction.test.js",
+    "exit_code": 0,
+    "test_count": 105
+  }
+}

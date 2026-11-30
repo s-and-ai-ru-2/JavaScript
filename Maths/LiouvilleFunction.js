@@ -12,6 +12,13 @@
  * @description -> This method returns λ(n) of given number n
  * returns 1 when number has even number of prime factors
  * returns -1 when number has odd number of prime factors
+ *
+ * Complexity (in input value `n`, where `n = number`):
+ * - Worst-case time: O(sqrt(n)) via `PrimeFactors(n)` trial division (`i * i <= n`),
+ *   attained when `n` is prime or has a large prime factor; observed scaling on prime
+ *   inputs confirms ~10x trial-division iterations per 100x increase in `n`.
+ * - Space: O(log n) for storing at most floor(log2(n)) prime factors.
+ *
  * @param {Integer} number
  * @returns {Integer} 1|-1
  */
