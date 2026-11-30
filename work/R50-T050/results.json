@@ -1,0 +1,58 @@
+{
+  "task": "R50-T050",
+  "steps": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "npm --version",
+      "exit": 0
+    },
+    {
+      "command": "npm ci",
+      "exit": 0
+    },
+    {
+      "command": "npx vitest run Maths/test/ArmstrongNumber.test.js --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmp5ris1d_y/report.json",
+      "exit": 0
+    },
+    {
+      "command": "node work/R50-T050/mutant.mjs",
+      "exit": 0
+    },
+    {
+      "command": "npm test -- --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmp6y0dxa39/report.json",
+      "exit": 0
+    }
+  ],
+  "tools": {
+    "python": "3.9.6",
+    "node": "v26.5.0",
+    "npm": "11.17.0"
+  },
+  "focused_tests": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "mutation": {
+    "mutation": "num < 0  ->  num <= 0",
+    "input": 0,
+    "expected": true,
+    "mutantActual": false,
+    "total": 5,
+    "failed": [
+      {
+        "name": "should return true for zero, the smallest valid input",
+        "message": "expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  "repository_tests": {
+    "total": 11972,
+    "passed": 11972,
+    "failed": 0
+  },
+  "status": "PASS"
+}
