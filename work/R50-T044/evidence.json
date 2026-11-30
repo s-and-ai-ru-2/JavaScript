@@ -1,0 +1,44 @@
+{
+  "task": "R50-T044",
+  "file": "Conversions/MeterToFeetConversion.js",
+  "test_file": "Conversions/test/MeterToFeetConversion.test.js",
+  "target_command": "npm exec -- vitest run Conversions/test/MeterToFeetConversion.test.js --reporter=json --outputFile=/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/work/R50-T044/vitest-result.json",
+  "target_exit_code": 0,
+  "native_test_command": "npm test -- --reporter=dot",
+  "native_test_exit_code": 0,
+  "target_total": 4,
+  "target_passed": 4,
+  "target_failed": 0,
+  "fixtures": [
+    {
+      "feet": 0,
+      "expectedMeters": 0,
+      "actualMeters": 0
+    },
+    {
+      "feet": 10,
+      "expectedMeters": 3.048,
+      "actualMeters": 3.048
+    }
+  ],
+  "generated_case_count": 100,
+  "generated_mismatches": [],
+  "mutation_command": "npm exec -- vitest run Conversions/test/MeterToFeetConversion.test.js",
+  "mutation_exit_code": 1,
+  "source_preconditions": {
+    "0": "Conversions/MeterToFeetConversion.js lines 13-14: 0 is a finite non-negative number and multiplication by 0.3048 returns 0",
+    "10": "Conversions/MeterToFeetConversion.js lines 13-14: 10 is a finite non-negative number"
+  },
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "spot_checks": {
+    "smallest valid fixture 0 feet": true,
+    "ordinary fixture 10 feet": true,
+    "100 generated cases": true,
+    "invariant holds": true,
+    "all targeted assertions pass": true,
+    "mutation is detected": true
+  }
+}

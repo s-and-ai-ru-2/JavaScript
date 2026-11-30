@@ -1,0 +1,56 @@
+{
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 3,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796065227562,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "Testing conversion of Meter to Feet"],
+          "fullName": " Testing conversion of Meter to Feet with feet value",
+          "status": "passed",
+          "title": "with feet value",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Testing conversion of Feet to Meter"],
+          "fullName": " Testing conversion of Feet to Meter smallest valid input 0 feet returns 0 meters (source lines 13-14: finite non-negative feet is multiplied by 0.3048)",
+          "status": "passed",
+          "title": "smallest valid input 0 feet returns 0 meters (source lines 13-14: finite non-negative feet is multiplied by 0.3048)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Testing conversion of Feet to Meter"],
+          "fullName": " Testing conversion of Feet to Meter ordinary input 10 feet returns 3.048 meters (source lines 13-14)",
+          "status": "passed",
+          "title": "ordinary input 10 feet returns 3.048 meters (source lines 13-14)",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Testing conversion of Feet to Meter"],
+          "fullName": " Testing conversion of Feet to Meter preserves the conversion invariant with 100 seeded bounded inputs",
+          "status": "passed",
+          "title": "preserves the conversion invariant with 100 seeded bounded inputs",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796065227705,
+      "endTime": 1796065227706,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/Conversions/test/MeterToFeetConversion.test.js"
+    }
+  ]
+}
