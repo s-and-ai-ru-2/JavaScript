@@ -1,0 +1,107 @@
+{
+  "task": "R50-T035",
+  "target_file": "Geometry/Circle.js",
+  "test_file": "Geometry/test/Circle.test.js",
+  "timestamp_utc": "2026-11-30T17:24:02.282546+00:00",
+  "source_lines": {
+    "class_declaration": "Geometry/Circle.js:11",
+    "constructor_signature": "Geometry/Circle.js:12",
+    "radius_assignment": "Geometry/Circle.js:13",
+    "perimeter_method": "Geometry/Circle.js:16",
+    "perimeter_formula": "Geometry/Circle.js:17",
+    "area_method": "Geometry/Circle.js:20",
+    "area_formula": "Geometry/Circle.js:21"
+  },
+  "preconditions": [
+    {
+      "name": "radius_field_storage",
+      "citation": "Geometry/Circle.js:13",
+      "rule": "constructor(radius) stores this.radius = radius without external state; smallest valid non-negative radius is 0"
+    },
+    {
+      "name": "pure_perimeter_computation",
+      "citation": "Geometry/Circle.js:17",
+      "rule": "perimeter() computes this.radius * 2 * Math.PI with no side effects or mutation"
+    },
+    {
+      "name": "pure_area_computation",
+      "citation": "Geometry/Circle.js:21",
+      "rule": "area() computes Math.pow(this.radius, 2) * Math.PI with no side effects or mutation"
+    }
+  ],
+  "observable_external_dependencies": "None (pure arithmetic over this.radius and Math.PI)",
+  "repeatability_and_isolation": {
+    "externalDependencies": [],
+    "fixturesVerified": [
+      {
+        "label": "smallest_valid_zero",
+        "radius": 0,
+        "expectedPerimeter": 0,
+        "actualPerimeterRuns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expectedArea": 0,
+        "actualAreaRuns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "radiusUnmutated": true,
+        "pass": true
+      },
+      {
+        "label": "ordinary_radius_3",
+        "radius": 3,
+        "expectedPerimeter": 18.84955592153876,
+        "actualPerimeterRuns": [
+          18.84955592153876,
+          18.84955592153876,
+          18.84955592153876,
+          18.84955592153876
+        ],
+        "expectedArea": 28.274333882308138,
+        "actualAreaRuns": [
+          28.274333882308138,
+          28.274333882308138,
+          28.274333882308138,
+          28.274333882308138
+        ],
+        "radiusUnmutated": true,
+        "pass": true
+      },
+      {
+        "label": "ordinary_radius_5",
+        "radius": 5,
+        "expectedPerimeter": 31.41592653589793,
+        "actualPerimeterRuns": [
+          31.41592653589793,
+          31.41592653589793,
+          31.41592653589793,
+          31.41592653589793
+        ],
+        "expectedArea": 78.53981633974483,
+        "actualAreaRuns": [
+          78.53981633974483,
+          78.53981633974483,
+          78.53981633974483,
+          78.53981633974483
+        ],
+        "radiusUnmutated": true,
+        "pass": true
+      }
+    ]
+  },
+  "focused_test_command": "npx vitest run Geometry/test/Circle.test.js",
+  "native_test_command": "npm test",
+  "native_passed_tests": 11972,
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v24.18.1",
+    "npm": "11.16.0"
+  },
+  "status": "PASS"
+}
