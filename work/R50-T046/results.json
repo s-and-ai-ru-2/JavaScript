@@ -1,0 +1,59 @@
+{
+  "task": "R50-T046",
+  "steps": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "npm --version",
+      "exit": 0
+    },
+    {
+      "command": "npm ci",
+      "exit": 0
+    },
+    {
+      "command": "npx vitest run Maths/test/LucasSeries.test.js --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmpdm_c5crc/report.json",
+      "exit": 0
+    },
+    {
+      "command": "node work/R50-T046/cases.mjs",
+      "exit": 0
+    },
+    {
+      "command": "npm test -- --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmpelatsujk/report.json",
+      "exit": 0
+    }
+  ],
+  "tools": {
+    "python": "3.9.6",
+    "node": "v26.5.0",
+    "npm": "11.17.0"
+  },
+  "focused_tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "input": "lucas(0)",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "input": "lucas(5)",
+      "expected": 11,
+      "actual": 11,
+      "pass": true
+    }
+  ],
+  "repository_tests": {
+    "total": 11974,
+    "passed": 11974,
+    "failed": 0
+  },
+  "status": "PASS"
+}

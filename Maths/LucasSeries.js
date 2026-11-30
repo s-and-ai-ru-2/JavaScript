@@ -21,14 +21,12 @@ function lucas(index) {
   if (Math.floor(index) !== index)
     throw new TypeError('Index cannot be a Decimal')
 
-  let a = 2
-  let b = 1
+  let current = 2
+  let next = 1
   for (let i = 0; i < index; i++) {
-    const temp = a + b
-    a = b
-    b = temp
+    ;[current, next] = [next, current + next]
   }
-  return a
+  return current
 }
 
 export { lucas }
