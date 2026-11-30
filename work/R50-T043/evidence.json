@@ -1,0 +1,62 @@
+{
+  "task": "R50-T043",
+  "file": "String/CheckSnakeCase.js",
+  "test_file": "String/test/CheckSnakeCase.test.js",
+  "command": "npm exec -- vitest run String/test/CheckSnakeCase.test.js --reporter=json --outputFile=/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/work/R50-T043/vitest-result.json",
+  "exit_code": 0,
+  "native_test_command": "npm test -- --reporter=dot",
+  "native_test_exit_code": 0,
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "fixture_results": [
+    {
+      "input": "_",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "hello_world",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "input": "a",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "input": "trailing_",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "dockerBuild",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "minimal_mismatches": [],
+  "source_preconditions": {
+    "_": "String/CheckSnakeCase.js line 11-13: typeof \"_\" === \"string\"",
+    "hello_world": "String/CheckSnakeCase.js line 11-13: typeof \"hello_world\" === \"string\""
+  },
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "vitest_version": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "spot_checks": {
+    "TypeError for non-string input": true,
+    "truth table >=20 inputs": true,
+    "all assertions pass": true,
+    "smallest valid input \"_\"": true,
+    "ordinary input hello_world": true,
+    "fresh fixture expected equals actual": true
+  }
+}

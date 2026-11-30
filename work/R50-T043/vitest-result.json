@@ -1,0 +1,312 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 36,
+  "numPassedTests": 36,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796064526881,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase throws TypeError for non-string number input (source line 11-13)",
+          "status": "passed",
+          "title": "throws TypeError for non-string number input (source line 11-13)",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase throws TypeError for null input (source line 11-13)",
+          "status": "passed",
+          "title": "throws TypeError for null input (source line 11-13)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase throws TypeError for undefined input (source line 11-13)",
+          "status": "passed",
+          "title": "throws TypeError for undefined input (source line 11-13)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase throws TypeError for array input (source line 11-13)",
+          "status": "passed",
+          "title": "throws TypeError for array input (source line 11-13)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase smallest valid input \"_\" returns true (source line 15: regex matches lone underscore)",
+          "status": "passed",
+          "title": "smallest valid input \"_\" returns true (source line 15: regex matches lone underscore)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ordinary input \"hello_world\" returns true (source line 15)",
+          "status": "passed",
+          "title": "ordinary input \"hello_world\" returns true (source line 15)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase empty string \"\" returns false (source line 15: no underscore)",
+          "status": "passed",
+          "title": "empty string \"\" returns false (source line 15: no underscore)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase does not mutate the input string",
+          "status": "passed",
+          "title": "does not mutate the input string",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"_\") === true — single underscore — smallest snake_case boundary (line 15)",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"_\") === true — single underscore — smallest snake_case boundary (line 15)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"a\") === false — single letter — no underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"a\") === false — single letter — no underscore",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"\") === false — empty string — no underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"\") === false — empty string — no underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"hello_world\") === true — classic two-word snake_case",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"hello_world\") === true — classic two-word snake_case",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"docker_build\") === true — existing test case preserved",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"docker_build\") === true — existing test case preserved",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"foo_bar\") === true — two short words",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"foo_bar\") === true — two short words",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"a_b\") === true — minimal two-identifier snake_case",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"a_b\") === true — minimal two-identifier snake_case",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"_leading\") === true — leading underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"_leading\") === true — leading underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"trailing_\") === true — trailing underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"trailing_\") === true — trailing underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"two_under_scores\") === true — multiple underscores",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"two_under_scores\") === true — multiple underscores",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"UPPER_CASE\") === true — upper-snake_case",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"UPPER_CASE\") === true — upper-snake_case",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"Mixed_Case\") === true — mixed case with underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"Mixed_Case\") === true — mixed case with underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"x_1\") === true — letter then digit after underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"x_1\") === true — letter then digit after underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"__double\") === true — double leading underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"__double\") === true — double leading underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"a_b_c_d\") === true — four segments",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"a_b_c_d\") === true — four segments",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"snake_case_function\") === true — long snake_case identifier",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"snake_case_function\") === true — long snake_case identifier",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"a_\") === true — letter + underscore, no suffix letter",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"a_\") === true — letter + underscore, no suffix letter",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"_a\") === true — underscore then letter",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"_a\") === true — underscore then letter",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"dockerBuild\") === false — camelCase — existing test case preserved",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"dockerBuild\") === false — camelCase — existing test case preserved",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"CamelCase\") === false — PascalCase",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"CamelCase\") === false — PascalCase",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"kebab-case\") === false — kebab-case uses hyphen not underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"kebab-case\") === false — kebab-case uses hyphen not underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"helloworld\") === false — all lowercase no separator",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"helloworld\") === false — all lowercase no separator",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"ALLCAPS\") === false — all uppercase no underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"ALLCAPS\") === false — all uppercase no underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"hello world\") === false — space-separated",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"hello world\") === false — space-separated",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"hello.world\") === false — dot-separated",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"hello.world\") === false — dot-separated",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"hello123\") === false — alphanumeric no underscore",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"hello123\") === false — alphanumeric no underscore",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"FooBarBaz\") === false — PascalCase three words",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"FooBarBaz\") === false — PascalCase three words",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkSnakeCase"],
+          "fullName": " checkSnakeCase ref: checkSnakeCase(\"camelCaseValue\") === false — camelCase three words",
+          "status": "passed",
+          "title": "ref: checkSnakeCase(\"camelCaseValue\") === false — camelCase three words",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796064527042,
+      "endTime": 1796064527045,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/String/test/CheckSnakeCase.test.js"
+    }
+  ]
+}
