@@ -1,0 +1,80 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 7,
+  "numPassedTests": 7,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796042255272,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList Reverse a Number Represented as Linked List",
+          "status": "passed",
+          "title": "Reverse a Number Represented as Linked List",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList reverses A->B->C into C->B->A: returned values",
+          "status": "passed",
+          "title": "reverses A->B->C into C->B->A: returned values",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList reverses A->B->C in place: every node link is rewritten",
+          "status": "passed",
+          "title": "reverses A->B->C in place: every node link is rewritten",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList returns null for an empty list",
+          "status": "passed",
+          "title": "returns null for an empty list",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList returns the same node for a single-node list",
+          "status": "passed",
+          "title": "returns the same node for a single-node list",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList keeps equal-valued nodes distinct: 1->1->2 becomes 2->1->1",
+          "status": "passed",
+          "title": "keeps equal-valued nodes distinct: 1->1->2 becomes 2->1->1",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "ReverseSinglyLinkedList"],
+          "fullName": " ReverseSinglyLinkedList reversing twice restores the original order and links",
+          "status": "passed",
+          "title": "reversing twice restores the original order and links",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796042255415,
+      "endTime": 1796042255417,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/Data-Structures/Linked-List/test/ReverseSinglyLinkedList.test.js"
+    }
+  ]
+}

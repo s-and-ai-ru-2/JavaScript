@@ -1,0 +1,79 @@
+{
+  "tool_versions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "vitest/1.2.1 darwin-arm64 node-v26.13.1",
+    "python": "3.14.7"
+  },
+  "test_command": "npx vitest run Data-Structures/Linked-List/test/ReverseSinglyLinkedList.test.js --reporter=json --outputFile=/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/work/R50-T041/vitest-result.json",
+  "test_exit_code": 0,
+  "tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "fixtures": {
+    "ordinary": {
+      "input": ["A", "B", "C"],
+      "expected": {
+        "values": ["C", "B", "A"],
+        "headIsC": true,
+        "cNextIsB": true,
+        "bNextIsA": true,
+        "aNextIsNull": true
+      },
+      "actual": {
+        "values": ["C", "B", "A"],
+        "headIsC": true,
+        "cNextIsB": true,
+        "bNextIsA": true,
+        "aNextIsNull": true
+      },
+      "match": true
+    },
+    "empty": {
+      "input": null,
+      "expected": {
+        "returnsNull": true
+      },
+      "actual": {
+        "returnsNull": true
+      },
+      "match": true
+    },
+    "single": {
+      "input": ["A"],
+      "expected": {
+        "values": ["A"],
+        "headIsA": true,
+        "aNextIsNull": true
+      },
+      "actual": {
+        "values": ["A"],
+        "headIsA": true,
+        "aNextIsNull": true
+      },
+      "match": true
+    },
+    "repeated": {
+      "input": [1, 1, 2],
+      "expected": {
+        "values": [2, 1, 1],
+        "headIsThird": true,
+        "thirdNextIsSecond": true,
+        "secondNextIsFirst": true,
+        "firstNextIsNull": true
+      },
+      "actual": {
+        "values": [2, 1, 1],
+        "headIsThird": true,
+        "thirdNextIsSecond": true,
+        "secondNextIsFirst": true,
+        "firstNextIsNull": true
+      },
+      "match": true
+    }
+  },
+  "result": "PASS",
+  "failures": []
+}
