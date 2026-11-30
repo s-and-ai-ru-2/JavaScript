@@ -18,6 +18,9 @@ class AddTwoNumbers {
     this.dummyNode = new Node(0)
   }
 
+  // With m and n the lengths of the two lists: O(max(m, n)) time, since the
+  // loop runs once per position of the longer list, and O(max(m, n)) extra
+  // space for the new result list.
   solution(firstList, secondList) {
     let firstRunner = firstList
     let secondRunner = secondList

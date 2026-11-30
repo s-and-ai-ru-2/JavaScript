@@ -1,0 +1,76 @@
+{
+  "task": "R50-T049",
+  "steps": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "npm --version",
+      "exit": 0
+    },
+    {
+      "command": "npm ci",
+      "exit": 0
+    },
+    {
+      "command": "npx vitest run Data-Structures/Linked-List/test/AddTwoNumbers.test.js --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmplpy_g2tm/report.json",
+      "exit": 0
+    },
+    {
+      "command": "node work/R50-T049/benchmark.mjs",
+      "exit": 0
+    },
+    {
+      "command": "npm test -- --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmp78hp011k/report.json",
+      "exit": 0
+    }
+  ],
+  "tools": {
+    "python": "3.9.6",
+    "node": "v26.5.0",
+    "npm": "11.17.0"
+  },
+  "focused_tests": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "experiment": {
+    "seed": 20261130,
+    "reps": 5,
+    "correct": true,
+    "rows": [
+      {
+        "n": 1000,
+        "dataReads": 2000,
+        "expectedDataReads": 2000,
+        "medianMs": 0.041458,
+        "minMs": 0.038375,
+        "maxMs": 0.157292
+      },
+      {
+        "n": 10000,
+        "dataReads": 20000,
+        "expectedDataReads": 20000,
+        "medianMs": 0.553542,
+        "minMs": 0.348917,
+        "maxMs": 0.985584
+      },
+      {
+        "n": 100000,
+        "dataReads": 200000,
+        "expectedDataReads": 200000,
+        "medianMs": 6.349125,
+        "minMs": 3.44875,
+        "maxMs": 8.932417
+      }
+    ]
+  },
+  "repository_tests": {
+    "total": 11973,
+    "passed": 11973,
+    "failed": 0
+  },
+  "status": "PASS"
+}
