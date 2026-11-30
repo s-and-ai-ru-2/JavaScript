@@ -1,0 +1,65 @@
+{
+  "task": "R50-T048",
+  "steps": [
+    {
+      "command": "node --version",
+      "exit": 0
+    },
+    {
+      "command": "npm --version",
+      "exit": 0
+    },
+    {
+      "command": "npm ci",
+      "exit": 0
+    },
+    {
+      "command": "npx vitest run Graphs/test/FloydWarshall.test.js --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmpbgqgyb5f/report.json",
+      "exit": 0
+    },
+    {
+      "command": "node work/R50-T048/cases.mjs",
+      "exit": 0
+    },
+    {
+      "command": "npm test -- --reporter=default --reporter=json --outputFile.json=/var/folders/bs/yypl30r52j32xf63p1y3700w0000gn/T/tmpr9ccjpu1/report.json",
+      "exit": 0
+    }
+  ],
+  "tools": {
+    "python": "3.9.6",
+    "node": "v26.5.0",
+    "npm": "11.17.0"
+  },
+  "focused_tests": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "input": "[[0]]",
+      "expected": [[0]],
+      "actual": [[0]],
+      "pass": true
+    },
+    {
+      "input": "two vertices, no edge",
+      "expected": [
+        [0, "Infinity"],
+        ["Infinity", 0]
+      ],
+      "actual": [
+        [0, "Infinity"],
+        ["Infinity", 0]
+      ],
+      "pass": true
+    }
+  ],
+  "repository_tests": {
+    "total": 11973,
+    "passed": 11973,
+    "failed": 0
+  },
+  "status": "PASS"
+}

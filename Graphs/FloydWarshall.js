@@ -9,6 +9,8 @@
 const FloydWarshall = (dist) => {
   // Input:- dist: 2D Array where dist[i][j] = edge weight b/w i and j
   // Output:- dist: 2D Array where dist[i][j] = shortest dist b/w i and j
+  // The input array is updated in place. If no path joins i and j,
+  // dist[i][j] stays Infinity; no error is thrown.
   const n = dist.length
   for (let k = 0; k < n; k++) {
     for (let i = 0; i < n; i++) {
