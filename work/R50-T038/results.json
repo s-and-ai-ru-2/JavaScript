@@ -1,0 +1,95 @@
+{
+  "task": "R50-T038",
+  "target_file": "Conversions/OuncesToKilograms.js",
+  "symbol": "ouncesToKilograms",
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "preconditions": {
+    "function_signature": {
+      "file": "Conversions/OuncesToKilograms.js",
+      "line": 11,
+      "source": "const ouncesToKilograms = (oz) => {",
+      "precondition": "Accepts a single numeric argument oz; missing argument defaults to undefined."
+    },
+    "conversion_and_nan_return_path": {
+      "file": "Conversions/OuncesToKilograms.js",
+      "line": 12,
+      "source": "return (oz * 28.3498) / 1000",
+      "precondition": "Total return path: multiplies oz by 28.3498 and divides by 1000; undefined or non-numeric oz yields NaN without throwing."
+    }
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": [0],
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "conversion_and_nan_return_path"
+      ]
+    },
+    {
+      "name": "ordinary_input",
+      "inputs": [1000],
+      "expected": 28.3498,
+      "actual": 28.3498,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "conversion_and_nan_return_path"
+      ]
+    },
+    {
+      "name": "existing_fixture_60",
+      "inputs": [60],
+      "expected": 1.7009879999999997,
+      "actual": 1.7009879999999997,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "conversion_and_nan_return_path"
+      ]
+    },
+    {
+      "name": "absent_result_undefined",
+      "inputs": ["undefined"],
+      "expected": "NaN",
+      "actual": "NaN",
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "conversion_and_nan_return_path"
+      ]
+    },
+    {
+      "name": "absent_result_non_numeric",
+      "inputs": ["invalid"],
+      "expected": "NaN",
+      "actual": "NaN",
+      "passed": true,
+      "preconditionLines": ["conversion_and_nan_return_path"]
+    },
+    {
+      "name": "subsequent_valid_call_after_failure",
+      "inputs": [1000],
+      "expected": 28.3498,
+      "actual": 28.3498,
+      "callerStateIntact": true,
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "conversion_and_nan_return_path"
+      ]
+    }
+  ],
+  "native_tests": {
+    "command": "npm test -- Conversions/test/OuncesToKilogram.test.js",
+    "exit_code": 0,
+    "test_count": 4
+  }
+}
