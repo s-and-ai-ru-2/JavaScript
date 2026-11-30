@@ -5,6 +5,18 @@ describe('Testing euclideanDistance calculations', () => {
     const euclideanDistance = coordinate.euclideanDistance(2, 2, -10, -7)
     expect(euclideanDistance).toBe(15)
   })
+  it('Should return 0 for the smallest valid input (identical origin points)', () => {
+    const euclideanDistance = coordinate.euclideanDistance(0, 0, 0, 0)
+    expect(euclideanDistance).toBe(0)
+  })
+  it('Should return exact distance for an ordinary 3-4-5 triangle input', () => {
+    const euclideanDistance = coordinate.euclideanDistance(1, 2, 4, 6)
+    expect(euclideanDistance).toBe(5)
+  })
+  it('Should preserve distance with negative coordinates', () => {
+    const euclideanDistance = coordinate.euclideanDistance(-3, 4, 0, 0)
+    expect(euclideanDistance).toBe(5)
+  })
   it('Should not give any output given non-numeric argument', () => {
     const euclideanDistance = coordinate.euclideanDistance(
       'ABC',

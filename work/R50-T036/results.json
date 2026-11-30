@@ -1,0 +1,123 @@
+{
+  "task": "R50-T036",
+  "target": "Maths/Coordinate.js#euclideanDistance",
+  "tool_versions": {
+    "python3": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "preconditions": {
+    "four_positional_parameters": {
+      "file": "Maths/Coordinate.js",
+      "line": 17,
+      "source": "const euclideanDistance = (longitude1, latitude1, longitude2, latitude2) => {",
+      "precondition": "Requires 4 positional numeric arguments (longitude1, latitude1, longitude2, latitude2); fewer arguments yield undefined -> NaN."
+    },
+    "numeric_longitude_delta": {
+      "file": "Maths/Coordinate.js",
+      "line": 18,
+      "source": "const width = longitude2 - longitude1",
+      "precondition": "Computes horizontal delta (longitude2 - longitude1); non-numeric or missing operands produce NaN."
+    },
+    "numeric_latitude_delta": {
+      "file": "Maths/Coordinate.js",
+      "line": 19,
+      "source": "const height = latitude2 - latitude1",
+      "precondition": "Computes vertical delta (latitude2 - latitude1); non-numeric or missing operands produce NaN."
+    },
+    "sum_of_squares_helper": {
+      "file": "Maths/Coordinate.js",
+      "line": 7,
+      "source": "const sumOfSquares = (dx, dy) => dx * dx + dy * dy",
+      "precondition": "Accumulates squared deltas (dx * dx + dy * dy) without mutating inputs or changing evaluation order."
+    },
+    "euclidean_sqrt_return": {
+      "file": "Maths/Coordinate.js",
+      "line": 20,
+      "source": "return Math.sqrt(sumOfSquares(width, height))",
+      "precondition": "Returns non-negative Euclidean distance via Math.sqrt(sumOfSquares(width, height)) (or NaN for invalid inputs)."
+    }
+  },
+  "fixture_results": [
+    {
+      "name": "smallest_valid_input",
+      "inputs": [0, 0, 0, 0],
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "preconditionKeys": [
+        "four_positional_parameters",
+        "numeric_longitude_delta",
+        "numeric_latitude_delta",
+        "sum_of_squares_helper",
+        "euclidean_sqrt_return"
+      ]
+    },
+    {
+      "name": "ordinary_3_4_5_input",
+      "inputs": [1, 2, 4, 6],
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "preconditionKeys": [
+        "four_positional_parameters",
+        "numeric_longitude_delta",
+        "numeric_latitude_delta",
+        "sum_of_squares_helper",
+        "euclidean_sqrt_return"
+      ]
+    },
+    {
+      "name": "existing_fixture_input",
+      "inputs": [2, 2, -10, -7],
+      "expected": 15,
+      "actual": 15,
+      "passed": true,
+      "preconditionKeys": [
+        "four_positional_parameters",
+        "numeric_longitude_delta",
+        "numeric_latitude_delta",
+        "sum_of_squares_helper",
+        "euclidean_sqrt_return"
+      ]
+    },
+    {
+      "name": "negative_coordinates_input",
+      "inputs": [-3, 4, 0, 0],
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "preconditionKeys": [
+        "four_positional_parameters",
+        "numeric_longitude_delta",
+        "numeric_latitude_delta",
+        "sum_of_squares_helper",
+        "euclidean_sqrt_return"
+      ]
+    },
+    {
+      "name": "non_numeric_input_returns_NaN",
+      "inputs": ["ABC", "123", "", "###"],
+      "expected": "NaN",
+      "actual": "NaN",
+      "passed": true,
+      "preconditionKeys": ["numeric_longitude_delta", "numeric_latitude_delta"]
+    },
+    {
+      "name": "fewer_than_4_args_returns_NaN",
+      "inputs": [2, 2, -10],
+      "expected": "NaN",
+      "actual": "NaN",
+      "passed": true,
+      "preconditionKeys": [
+        "four_positional_parameters",
+        "numeric_latitude_delta"
+      ]
+    }
+  ],
+  "native_test": {
+    "command": "npm test -- Maths/test/Coordinate.test.js",
+    "exit_code": 0,
+    "passed_test_count": 9
+  }
+}
