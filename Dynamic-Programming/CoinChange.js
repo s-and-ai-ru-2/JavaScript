@@ -1,6 +1,13 @@
 /**
- * @params {Array} coins
- * @params {Number} amount
+ * Calculates the number of distinct combinations to make up `amount` using `coins`.
+ *
+ * Contract & Preconditions:
+ * - `coins` is an array of positive integers; the input array is not mutated.
+ * - `amount` is a non-negative integer (`amount >= 0`).
+ *
+ * @param {number[]} coins - Available coin denominations.
+ * @param {number} amount - Target amount.
+ * @returns {number} Number of distinct combinations.
  */
 export const change = (coins, amount) => {
   // Create and initialize the storage

@@ -1,0 +1,56 @@
+{
+  "task": "R50-T031",
+  "student": "Ishan (2601010160)",
+  "tool_versions": {
+    "node": "v24.18.1",
+    "npm": "11.16.0",
+    "python3": "3.14.6"
+  },
+  "native_test_command": "npm test -- --run Dynamic-Programming/tests/CoinChange.test.js",
+  "native_tests_passed": 1,
+  "contract_results": [
+    {
+      "case": "smallest_valid_input",
+      "precondition_source": "Dynamic-Programming/CoinChange.js:L14-L15 (new Array(amount + 1).fill(0) requires integer amount >= 0; combinations[0] = 1 base case)",
+      "input": {
+        "coins": [
+          1
+        ],
+        "amount": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "input_mutated": false
+    },
+    {
+      "case": "ordinary_input",
+      "precondition_source": "Dynamic-Programming/CoinChange.js:L17-L22 (outer coins.length iteration & inner j = coins[i] DP accumulation)",
+      "input": {
+        "coins": [
+          1,
+          2,
+          5
+        ],
+        "amount": 5
+      },
+      "expected": 4,
+      "actual": 4,
+      "input_mutated": false
+    },
+    {
+      "case": "repeated_coin_boundary",
+      "precondition_source": "Dynamic-Programming/CoinChange.js:L17-L20 (indexed coins[i] loop processes duplicate coin entries sequentially without deduplication or mutating coins)",
+      "input": {
+        "coins": [
+          1,
+          1,
+          2
+        ],
+        "amount": 3
+      },
+      "expected": 6,
+      "actual": 6,
+      "input_mutated": false
+    }
+  ]
+}

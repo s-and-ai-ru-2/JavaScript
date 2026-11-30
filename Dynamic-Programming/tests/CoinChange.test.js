@@ -42,3 +42,24 @@ test('Test Case 5', () => {
   expect(change(coins, amount)).toBe(1)
   expect(coinChangeMin(coins, amount)).toBe(1)
 })
+
+test('Contract R50-T031: smallest valid input (coins = [1], amount = 0 -> 1) without mutation', () => {
+  const coins = [1]
+  const amount = 0
+  expect(change(coins, amount)).toBe(1)
+  expect(coins).toEqual([1])
+})
+
+test('Contract R50-T031: ordinary input (coins = [1, 2, 5], amount = 5 -> 4) without mutation', () => {
+  const coins = [1, 2, 5]
+  const amount = 5
+  expect(change(coins, amount)).toBe(4)
+  expect(coins).toEqual([1, 2, 5])
+})
+
+test('Contract R50-T031: domain boundary repeated coin value (coins = [1, 1, 2], amount = 3 -> 6) without mutation', () => {
+  const coins = [1, 1, 2]
+  const amount = 3
+  expect(change(coins, amount)).toBe(6)
+  expect(coins).toEqual([1, 1, 2])
+})
