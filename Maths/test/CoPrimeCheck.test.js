@@ -30,4 +30,16 @@ describe('CoPrimeCheck', () => {
     expect(() => CoPrimeCheck('1', 2)).toThrowError()
     expect(() => CoPrimeCheck(1, '2')).toThrowError()
   })
+
+  // Protected condition (Maths/CoPrimeCheck.js line 26):
+  // `GetEuclidGCD(firstNumber, secondNumber) === 1` requires exact equality to 1.
+  // Composite 9 is coprime with 2 and 11 (gcd === 1 -> true), but not with 12 (gcd === 3 -> false),
+  // catching boundary mutations such as `>= 1`, `<= 1`, or `!== 1`.
+  it('detects boundary mutations around 1, 2, 9, 11, and 12', () => {
+    expect(CoPrimeCheck(1, 1)).toBe(true)
+    expect(CoPrimeCheck(2, 9)).toBe(true)
+    expect(CoPrimeCheck(9, 11)).toBe(true)
+    expect(CoPrimeCheck(9, 12)).toBe(false)
+    expect(CoPrimeCheck(0, 0)).toBe(false)
+  })
 })

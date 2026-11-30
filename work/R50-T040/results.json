@@ -1,0 +1,101 @@
+{
+  "task": "R50-T040",
+  "target_file": "Maths/CoPrimeCheck.js",
+  "symbol": "CoPrimeCheck",
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "preconditions": {
+    "gcd_import": {
+      "file": "Maths/CoPrimeCheck.js",
+      "line": 12,
+      "source": "import { GetEuclidGCD } from './GetEuclidGCD'",
+      "precondition": "Delegates GCD computation to GetEuclidGCD (which validates numeric inputs via CheckInput)."
+    },
+    "function_signature": {
+      "file": "Maths/CoPrimeCheck.js",
+      "line": 21,
+      "source": "const CoPrimeCheck = (firstNumber, secondNumber) => {",
+      "precondition": "Accepts two integer arguments (firstNumber, secondNumber)."
+    },
+    "exact_gcd_one_check": {
+      "file": "Maths/CoPrimeCheck.js",
+      "line": 26,
+      "source": "return GetEuclidGCD(firstNumber, secondNumber) === 1",
+      "precondition": "Protected condition: coprime iff gcd(firstNumber, secondNumber) === 1 (rejects gcd === 0 and gcd > 1)."
+    }
+  },
+  "mutation_check": {
+    "mutation": {
+      "original": "return GetEuclidGCD(firstNumber, secondNumber) === 1",
+      "mutant": "return GetEuclidGCD(firstNumber, secondNumber) >= 1",
+      "reason": "Changing `=== 1` to `>= 1` accepts pairs with gcd > 1 such as (9, 12) where gcd(9, 12) = 3."
+    },
+    "original_all_passed": true,
+    "mutant_killed": true,
+    "killed_by_cases": ["composite_9_not_coprime_with_12"],
+    "cases": [
+      {
+        "name": "smallest_coprime_1_1",
+        "inputs": [1, 1],
+        "expected": true,
+        "original_actual": true,
+        "original_passed": true,
+        "mutant_actual": true,
+        "mutant_passed": true
+      },
+      {
+        "name": "unit_coprime_1_2",
+        "inputs": [1, 2],
+        "expected": true,
+        "original_actual": true,
+        "original_passed": true,
+        "mutant_actual": true,
+        "mutant_passed": true
+      },
+      {
+        "name": "composite_9_coprime_with_2",
+        "inputs": [2, 9],
+        "expected": true,
+        "original_actual": true,
+        "original_passed": true,
+        "mutant_actual": true,
+        "mutant_passed": true
+      },
+      {
+        "name": "composite_9_coprime_with_11",
+        "inputs": [9, 11],
+        "expected": true,
+        "original_actual": true,
+        "original_passed": true,
+        "mutant_actual": true,
+        "mutant_passed": true
+      },
+      {
+        "name": "composite_9_not_coprime_with_12",
+        "inputs": [9, 12],
+        "expected": false,
+        "original_actual": false,
+        "original_passed": true,
+        "mutant_actual": true,
+        "mutant_passed": false
+      },
+      {
+        "name": "zero_pair_not_coprime",
+        "inputs": [0, 0],
+        "expected": false,
+        "original_actual": false,
+        "original_passed": true,
+        "mutant_actual": false,
+        "mutant_passed": true
+      }
+    ]
+  },
+  "native_tests": {
+    "command": "npm test -- Maths/test/CoPrimeCheck.test.js",
+    "exit_code": 0,
+    "test_count": 15
+  }
+}
