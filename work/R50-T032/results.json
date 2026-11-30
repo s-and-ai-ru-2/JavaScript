@@ -1,0 +1,102 @@
+{
+  "task": "R50-T032",
+  "target_file": "Maths/DecimalIsolate.js",
+  "test_file": "Maths/test/DecimalIsolate.test.js",
+  "timestamp_utc": "2026-11-30T16:43:45.665259+00:00",
+  "source_lines": {
+    "export_signature": "Maths/DecimalIsolate.js:20",
+    "coercion_and_regex": "Maths/DecimalIsolate.js:21",
+    "nan_sentinel_guard": "Maths/DecimalIsolate.js:22"
+  },
+  "boundary_table": [
+    {
+      "partition": "valid_boundary_smallest",
+      "input": 0,
+      "expected": 0,
+      "source_citation": "Maths/DecimalIsolate.js:21-22",
+      "note": "Smallest non-negative valid input; coerced '0' parses to 0"
+    },
+    {
+      "partition": "valid_interior_positive",
+      "input": 12.34,
+      "expected": 0.34,
+      "source_citation": "Maths/DecimalIsolate.js:21",
+      "note": "Ordinary positive decimal; leading digits and '.' replaced with '.'"
+    },
+    {
+      "partition": "valid_interior_negative",
+      "input": -12.34,
+      "expected": 0.34,
+      "source_citation": "Maths/DecimalIsolate.js:21",
+      "note": "Negative decimal; '-' matched in [-\\d]+ returning unsigned fraction 0.34"
+    },
+    {
+      "partition": "valid_interior_sub_unit",
+      "input": 0.5,
+      "expected": 0.5,
+      "source_citation": "Maths/DecimalIsolate.js:21",
+      "note": "Sub-unit decimal on (0, 1) interior"
+    },
+    {
+      "partition": "sentinel_boundary_nan_fallback",
+      "input": -5,
+      "expected": 0,
+      "source_citation": "Maths/DecimalIsolate.js:21-22",
+      "note": "'-5' becomes '.' -> parseFloat('.') is NaN -> sentinel 0"
+    },
+    {
+      "partition": "sentinel_boundary_non_numeric",
+      "input": "abc",
+      "expected": 0,
+      "source_citation": "Maths/DecimalIsolate.js:22",
+      "note": "Non-numeric string parses to NaN -> sentinel 0"
+    }
+  ],
+  "case_results": [
+    {
+      "input": 0,
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": 12.34,
+      "expected": 0.34,
+      "actual": 0.34,
+      "pass": true
+    },
+    {
+      "input": -12.34,
+      "expected": 0.34,
+      "actual": 0.34,
+      "pass": true
+    },
+    {
+      "input": 0.5,
+      "expected": 0.5,
+      "actual": 0.5,
+      "pass": true
+    },
+    {
+      "input": -5,
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": "abc",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "native_test_command": "npm test",
+  "native_passed_tests": 11974,
+  "focused_test_command": "npx vitest run Maths/test/DecimalIsolate.test.js",
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v24.18.1",
+    "npm": "11.16.0"
+  },
+  "status": "PASS"
+}
