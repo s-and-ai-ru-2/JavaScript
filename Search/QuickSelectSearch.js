@@ -11,6 +11,24 @@
  *
  * [Reference](http://en.wikipedia.org/wiki/Quickselect)
  */
+/**
+ * Places the `k` smallest elements of `array` in indices `[0..k-1]` in place
+ * and returns the mutated array.
+ *
+ * Contract:
+ * - `array` must be non-null and have more than `k` elements (`array.length > k`).
+ *   Violating this throws `Error('Invalid arguments')` (line 15).
+ * - `k` is a valid index: `0 <= k < array.length`.
+ * - The element at index `k` after the call is in its final sorted position.
+ * - All elements at indices `< k` are less than or equal to `array[k]`.
+ * - The array is mutated in place; the same array reference is returned.
+ * - Dependencies: none (pure in-memory algorithm).
+ *
+ * @param {number[]} array - The input array to partition (mutated in place).
+ * @param {number} k - The partition index (0-based).
+ * @returns {number[]} The same mutated array reference.
+ * @throws {Error} If `array` is falsy or `array.length <= k`.
+ */
 export function quickSelectSearch(array, k) {
   if (!array || array.length <= k) {
     throw new Error('Invalid arguments')
