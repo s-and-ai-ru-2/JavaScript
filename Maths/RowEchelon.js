@@ -29,7 +29,21 @@
 // Set a tolerance value for floating-point comparisons
 const tolerance = 0.000001
 
-// Check if all the rows have same length of elements
+/**
+ * Check that all rows have the same number of elements. The first row sets the
+ * expected width. The first row with a different length makes the result false,
+ * and rowEchelon then throws before it changes the matrix. If every row matches,
+ * rowEchelon goes on to reduce the matrix in place.
+ *
+ * This function is private, so the example uses rowEchelon. An empty array is
+ * not covered: matrix[0].length throws a TypeError before the array checks run.
+ *
+ * @example
+ * rowEchelon([[2, 4, 6], [1, 3, 5]]) // => [[1,2,3],[0,1,2]]
+ * rowEchelon([[5]]) // => [[1]]
+ * rowEchelon([[0, 2], [1, 3]]) // => [[1,3],[0,1]]
+ * rowEchelon([[1, 2], [3]]) // => Error: Input is not a valid 2D matrix.
+ */
 const isMatrixValid = (matrix) => {
   let numRows = matrix.length
   let numCols = matrix[0].length

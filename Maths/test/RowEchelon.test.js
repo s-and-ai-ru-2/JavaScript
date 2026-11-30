@@ -1,4 +1,39 @@
 import { rowEchelon } from '../RowEchelon'
+describe('isMatrixValid, observed through rowEchelon', () => {
+  // isMatrixValid is private: rowEchelon throws when it returns false
+  it('should accept and reduce a 2x3 matrix', () => {
+    const matrix = [
+      [2, 4, 6],
+      [1, 3, 5]
+    ]
+    expect(rowEchelon(matrix)).toEqual([
+      [1, 2, 3],
+      [0, 1, 2]
+    ])
+  })
+
+  it('should accept and reduce a 1x1 matrix', () => {
+    expect(rowEchelon([[5]])).toEqual([[1]])
+  })
+
+  it('should accept a matrix containing zeros', () => {
+    const matrix = [
+      [0, 2],
+      [1, 3]
+    ]
+    expect(rowEchelon(matrix)).toEqual([
+      [1, 3],
+      [0, 1]
+    ])
+  })
+
+  it('should reject rows of different lengths', () => {
+    expect(() => rowEchelon([[1, 2], [3]])).toThrow(
+      'Input is not a valid 2D matrix.'
+    )
+  })
+})
+
 describe('Determinant', () => {
   const tolerance = 0.000001
   test.each([
