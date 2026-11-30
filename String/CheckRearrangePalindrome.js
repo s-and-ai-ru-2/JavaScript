@@ -1,10 +1,14 @@
 /**
  * What is a palindrome? https://en.wikipedia.org/wiki/Palindrome
- * Receives a string and returns whether it can be rearranged to become a palindrome or not
- * The string can only be a palindrome if the count of ALL characters is even or if the ONLY ONE character count is odd
- * Input is a string
  *
- **/
+ * Receives a string and returns whether it can be rearranged into a
+ * palindrome. No normalization is performed: case and whitespace remain
+ * significant. The function is pure and has no external dependencies.
+ *
+ * @param {string} str - The exact string to inspect.
+ * @returns {boolean|string} true or false for valid strings, "Empty string"
+ * for an empty string, or "Not a string" for a non-string input.
+ */
 
 export const palindromeRearranging = (str) => {
   // check that input is a string

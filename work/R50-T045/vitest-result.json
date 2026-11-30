@@ -1,0 +1,56 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796065597802,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "palindromeRearranging"],
+          "fullName": " palindromeRearranging uses fixed fixture results without normalization (source lines 13-20)",
+          "status": "passed",
+          "title": "uses fixed fixture results without normalization (source lines 13-20)",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "palindromeRearranging"],
+          "fullName": " palindromeRearranging returns the same fixture results on repeated fresh runs",
+          "status": "passed",
+          "title": "returns the same fixture results on repeated fresh runs",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "palindromeRearranging"],
+          "fullName": " palindromeRearranging another valid input cannot alter a later fixture result",
+          "status": "passed",
+          "title": "another valid input cannot alter a later fixture result",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "palindromeRearranging"],
+          "fullName": " palindromeRearranging does not mutate the input string",
+          "status": "passed",
+          "title": "does not mutate the input string",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796065597968,
+      "endTime": 1796065597969,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/String/test/CheckRearrangePalindrome.test.js"
+    }
+  ]
+}

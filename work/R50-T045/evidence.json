@@ -1,0 +1,64 @@
+{
+  "task": "R50-T045",
+  "file": "String/CheckRearrangePalindrome.js",
+  "test_file": "String/test/CheckRearrangePalindrome.test.js",
+  "target_command": "npm exec -- vitest run String/test/CheckRearrangePalindrome.test.js --reporter=json --outputFile=/Users/ashutoshnegi/Desktop/S&AI PROJECT/JavaScript/work/R50-T045/vitest-result.json",
+  "target_exit_code": 0,
+  "native_test_command": "npm test -- --reporter=dot",
+  "native_test_exit_code": 0,
+  "target_total": 4,
+  "target_passed": 4,
+  "target_failed": 0,
+  "fixtures": [
+    {
+      "input": "",
+      "expected": "Empty string",
+      "actual": "Empty string"
+    },
+    {
+      "input": "a",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "aba",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "ab",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "input": "abba",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "first_fresh_run": ["Empty string", true, true, false, true],
+  "second_isolated_run": ["Empty string", true, true, false, true],
+  "run_after_another_input": ["Empty string", true, true, false, true],
+  "fixture_mismatches": [],
+  "normalization": "none; exact characters and case are significant",
+  "observable_dependencies": "none; the function is pure",
+  "source_preconditions": {
+    "": "String/CheckRearrangePalindrome.js lines 19-20: empty strings return 'Empty string'",
+    "a": "String/CheckRearrangePalindrome.js lines 23-31: one odd character count permits rearrangement",
+    "aba": "String/CheckRearrangePalindrome.js lines 23-31: character counts yield one odd count",
+    "ab": "String/CheckRearrangePalindrome.js lines 23-31: character counts yield two odd counts",
+    "abba": "String/CheckRearrangePalindrome.js lines 23-31: all character counts are even"
+  },
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "spot_checks": {
+    "five required fixtures": true,
+    "literal fixture results": true,
+    "first fresh run repeatable": true,
+    "second isolated run repeatable": true,
+    "later run unaffected by another input": true,
+    "all targeted assertions pass": true
+  }
+}
