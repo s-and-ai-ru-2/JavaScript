@@ -1,0 +1,154 @@
+{
+  "task": "R50-T034",
+  "target_file": "Conversions/OctToDecimal.js",
+  "test_file": "Conversions/test/OctToDecimal.test.js",
+  "timestamp_utc": "2026-11-30T17:20:08.846910+00:00",
+  "source_lines": {
+    "positive_domain_loop_guard": "Conversions/OctToDecimal.js:20",
+    "function_signature": "Conversions/OctToDecimal.js:17",
+    "zero_accumulator_init": "Conversions/OctToDecimal.js:18",
+    "least_significant_digit_extract": "Conversions/OctToDecimal.js:21",
+    "radix_eight_weight_step": "Conversions/OctToDecimal.js:24",
+    "return_statement": "Conversions/OctToDecimal.js:26"
+  },
+  "preconditions": [
+    {
+      "name": "zero_and_non_negative_boundary",
+      "citation": "Conversions/OctToDecimal.js:20",
+      "rule": "while (num > 0) skips num === 0 and returns dec = 0 (smallest valid input)"
+    },
+    {
+      "name": "base_8_positional_expansion",
+      "citation": "Conversions/OctToDecimal.js:24",
+      "rule": "extracts decimal digit r = num % 10 and accumulates r * 8^k for octal digits 0..7"
+    }
+  ],
+  "invariants": [
+    "Base-8 round-trip identity: octalToDecimal(x).toString(8) === String(x) and octalToDecimal(x) === parseInt(String(x), 8)",
+    "Horner digit-append homomorphism: octalToDecimal(10 * x + d) === 8 * octalToDecimal(x) + d for d in 0..7",
+    "Pure determinism: equal primitive inputs yield identical number results without external mutation"
+  ],
+  "property_check": {
+    "seed": 2601010160,
+    "generatedCount": 120,
+    "sampleRecords": [
+      {
+        "input": 0,
+        "expected": 0,
+        "actual": 0,
+        "roundTripOctalString": "0",
+        "hornerCheck": 0,
+        "pass": true
+      },
+      {
+        "input": 1,
+        "expected": 1,
+        "actual": 1,
+        "roundTripOctalString": "1",
+        "hornerCheck": 1,
+        "pass": true
+      },
+      {
+        "input": 7,
+        "expected": 7,
+        "actual": 7,
+        "roundTripOctalString": "7",
+        "hornerCheck": 7,
+        "pass": true
+      },
+      {
+        "input": 10,
+        "expected": 8,
+        "actual": 8,
+        "roundTripOctalString": "10",
+        "hornerCheck": 8,
+        "pass": true
+      },
+      {
+        "input": 56,
+        "expected": 46,
+        "actual": 46,
+        "roundTripOctalString": "56",
+        "hornerCheck": 46,
+        "pass": true
+      },
+      {
+        "input": 77,
+        "expected": 63,
+        "actual": 63,
+        "roundTripOctalString": "77",
+        "hornerCheck": 63,
+        "pass": true
+      },
+      {
+        "input": 100,
+        "expected": 64,
+        "actual": 64,
+        "roundTripOctalString": "100",
+        "hornerCheck": 64,
+        "pass": true
+      },
+      {
+        "input": 2365,
+        "expected": 1269,
+        "actual": 1269,
+        "roundTripOctalString": "2365",
+        "hornerCheck": 1269,
+        "pass": true
+      },
+      {
+        "input": 2,
+        "expected": 2,
+        "actual": 2,
+        "roundTripOctalString": "2",
+        "hornerCheck": 2,
+        "pass": true
+      },
+      {
+        "input": 13757,
+        "expected": 6127,
+        "actual": 6127,
+        "roundTripOctalString": "13757",
+        "hornerCheck": 6127,
+        "pass": true
+      },
+      {
+        "input": 1400,
+        "expected": 768,
+        "actual": 768,
+        "roundTripOctalString": "1400",
+        "hornerCheck": 768,
+        "pass": true
+      },
+      {
+        "input": 437764743,
+        "expected": 75491811,
+        "actual": 75491811,
+        "roundTripOctalString": "437764743",
+        "hornerCheck": 75491811,
+        "pass": true
+      }
+    ]
+  },
+  "mutation_verification": {
+    "mutation": "base = base * 8 -> base = base * 7",
+    "detected_failure": true,
+    "counterexample": {
+      "error": "INVARIANT_VIOLATION",
+      "input": 10,
+      "expected": 8,
+      "actual": 7,
+      "roundTrip": "7",
+      "hornerExpected": 8
+    }
+  },
+  "focused_test_command": "npx vitest run Conversions/test/OctToDecimal.test.js",
+  "native_test_command": "npm test",
+  "native_passed_tests": 11972,
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v24.18.1",
+    "npm": "11.16.0"
+  },
+  "status": "PASS"
+}
