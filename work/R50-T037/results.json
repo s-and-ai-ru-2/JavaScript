@@ -1,0 +1,141 @@
+{
+  "task": "R50-T037",
+  "target_file": "Backtracking/AllCombinationsOfSizeK.js",
+  "symbol": "generateCombinations",
+  "tool_versions": {
+    "python": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "preconditions": {
+    "function_signature": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 38,
+      "source": "function generateCombinations(n, k) {",
+      "precondition": "Accepts integer upper bound n and target combination size k."
+    },
+    "initial_candidate_value": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 41,
+      "source": "let currentValue = 1",
+      "precondition": "Starts candidate enumeration at 1 (range 1..n)."
+    },
+    "combination_complete_base_case": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 44,
+      "source": "if (currentCombination.length === k) {",
+      "precondition": "Records a shallow copy when currentCombination reaches size k (also handles k = 0 -> [[]])."
+    },
+    "range_exceeded_prune": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 49,
+      "source": "if (currentValue > n) {",
+      "precondition": "Terminates branch without recording when currentValue exceeds n."
+    },
+    "include_branch_transition": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 53,
+      "source": "currentCombination.push(currentValue++)",
+      "precondition": "Decisive include transition: pushes currentValue and advances candidate before recursing."
+    },
+    "exclude_branch_restore": {
+      "file": "Backtracking/AllCombinationsOfSizeK.js",
+      "line": 55,
+      "source": "currentCombination.pop()",
+      "precondition": "Decisive exclude transition: pops currentValue and recurses without it, followed by currentValue-- restore."
+    }
+  },
+  "doc_example": {
+    "expected_output": "[[1,2],[1,3],[2,3]]",
+    "actual_output": "[[1,2],[1,3],[2,3]]",
+    "passed": true
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_input_k0",
+      "inputs": [1, 0],
+      "expected": [[]],
+      "actual": [[]],
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "combination_complete_base_case"
+      ]
+    },
+    {
+      "name": "smallest_non_empty_input",
+      "inputs": [1, 1],
+      "expected": [[1]],
+      "actual": [[1]],
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "initial_candidate_value",
+        "combination_complete_base_case",
+        "include_branch_transition"
+      ]
+    },
+    {
+      "name": "ordinary_input_3_2",
+      "inputs": [3, 2],
+      "expected": [
+        [1, 2],
+        [1, 3],
+        [2, 3]
+      ],
+      "actual": [
+        [1, 2],
+        [1, 3],
+        [2, 3]
+      ],
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "initial_candidate_value",
+        "combination_complete_base_case",
+        "range_exceeded_prune",
+        "include_branch_transition",
+        "exclude_branch_restore"
+      ]
+    },
+    {
+      "name": "ordinary_input_4_2",
+      "inputs": [4, 2],
+      "expected": [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+        [2, 3],
+        [2, 4],
+        [3, 4]
+      ],
+      "actual": [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+        [2, 3],
+        [2, 4],
+        [3, 4]
+      ],
+      "passed": true,
+      "preconditionLines": [
+        "function_signature",
+        "combination_complete_base_case",
+        "range_exceeded_prune"
+      ]
+    },
+    {
+      "name": "empty_when_k_exceeds_n",
+      "inputs": [2, 3],
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "preconditionLines": ["range_exceeded_prune"]
+    }
+  ],
+  "native_tests": {
+    "command": "npm test -- Backtracking/tests/AllCombinationsOfSizeK.test.js",
+    "exit_code": 0,
+    "test_count": 4
+  }
+}
